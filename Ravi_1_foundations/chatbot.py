@@ -36,14 +36,19 @@ while True:
         "content": user_input
     })
 
-    # Send complete conversation history to LLM
-    response = client.chat.completions.create(
+    # # Send complete conversation history to LLM
+    # response = client.chat.completions.create(
+    #     model=MODEL,
+    #     messages=messages
+    # )
+
+    response = client.responses.create(
         model=MODEL,
-        messages=messages
-    )
+        input=messages)
+
 
     # Extract assistant response
-    assistant_message = response.choices[0].message
+    assistant_message = response.output[0] 
 
     print(f"\nAssistant: {assistant_message.content}\n")
 
@@ -54,10 +59,8 @@ while True:
     })
 
     # Inspect prompt caching
-    print(         "Total prompt tokens:",         response.usage.prompt_tokens
-    )
+    print("Total prompt tokens:", response.usage.input_tokens )
 
-    print(   "Cached tokens:",response.usage.prompt_tokens_details.cached_tokens
-    )
+    print("Cached tokens:",response.usage.input_tokens_details.cached_token   )
 
 # while end
