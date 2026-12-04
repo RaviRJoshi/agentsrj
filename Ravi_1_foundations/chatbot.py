@@ -51,5 +51,5 @@ while True:
 
     print(f"Total Tokens: {total_tokens}")
     print(f"Input Tokens: {input_tokens} (Cached: {cached_tokens}, Uncached: {uncached_input_tokens})")
-    print(f"Output Tokens: {output_tokens} (Reasoning: {reasoning_tokens})")
+    print(f"Output Tokens: {output_tokens} (Reasoning: {reasoning_tokens})\n")
     # while end
