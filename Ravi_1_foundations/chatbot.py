@@ -3,7 +3,7 @@ from openai import OpenAI
 
 client = OpenAI()
 
-MODEL = "gpt-5.5"
+MODEL = "gpt-5.4-mini"
 
 system_prompt = """
 You are a helpful AI assistant.
