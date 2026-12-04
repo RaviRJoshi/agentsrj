@@ -176,8 +176,9 @@ def chat(client: OpenAI, user_message: str, history: list) -> str:
             print(f"  tool {call.name}({arguments})  [turn {turn}]")
             try:
                 result = FUNCTIONS[call.name](**arguments)
-            except Exception as exc:
-                result = f"Tool error: {exc}"
+            except (KeyError, TypeError) as exc:
+                result = f"Tool error: {exc}" 
+            
             history.append(
                 {
                     "type": "function_call_output",

@@ -1,16 +1,11 @@
-from openai import OpenAI
-from dotenv import load_dotenv
 import json
+
+from dotenv import load_dotenv
+from openai import OpenAI
 
 MODEL="gpt-5.5"
 
 load_dotenv(override=True)
-client = OpenAI()
-
-
-import json
-from openai import OpenAI
-
 client = OpenAI()
 
 # ---------------------------------
@@ -76,7 +71,7 @@ available_functions = {
 }
 
 MODEL = "gpt-5.4"
-SYSTEM_PROMPT = f"""
+SYSTEM_PROMPT = """
 You are a helpful assistant that can perform mathematical operations using the following tools:
 1. add_numbers(a: int, b: int) -> int: Adds two numbers and returns the sum.
 2. multiply_numbers(a: int, b: int) -> int: Multiplies two numbers and returns the product.
