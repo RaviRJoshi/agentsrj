@@ -1,0 +1,18 @@
+Profile: Senior Software Engineer based in Pune, India, with 8+ years of experience in backend development, distributed systems, and cloud architecture. He specializes in scalable microservices and event-driven platforms and is currently exploring LLM-powered workflow automation.
+
+Experience:
+
+Senior Software Engineer, Northwind Technologies (Mar 2022 – Present): Architected a Kafka/Kubernetes event-driven order platform handling 12M+ events/day at 99.95% uptime; cut p95 API latency by 38%; led 5 engineers and introduced design reviews and ADRs.
+
+Software Engineer II, Contoso Labs (Jul 2019 – Feb 2022): Migrated a monolith billing service into 9 microservices; built CI/CD pipelines and Terraform modules, reducing deploy time from 45 to 8 minutes.
+
+Software Engineer, Fabrikam Systems (Jun 2017 – Jun 2019): Built REST APIs and internal tooling for a logistics SaaS serving 200+ customers; raised test coverage from 41% to 82% and mentored two graduates.
+
+Education: B.E. in Computer Science and Engineering, Example Institute of Technology (2013–2017).
+
+Skills: Java, Python, TypeScript, SQL, Go; microservices, event-driven design, DDD, API design; AWS, Kubernetes, Docker, Terraform, GitHub Actions; PostgreSQL, Redis, Kafka, Elasticsearch.
+
+Certifications: AWS Certified Solutions Architect – Associate; Certified Kubernetes Application Developer (CKAD).
+
+Languages: English (full professional), Hindi (native), Marathi (professional working).
+
