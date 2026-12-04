@@ -2,7 +2,7 @@ from openai import OpenAI
 
 client = OpenAI()
 
-MODEL = "gpt-5.4-mini"
+MODEL = "gpt-5.5"
 
 system_prompt = """
 You are a helpful AI assistant.
@@ -19,39 +19,37 @@ while True:
     # Get user input
     user_input = input("You: ").strip()
 
-    if user_input.lower() == "exit":
+    if user_input.lower() == "exit" or not user_input:
         print("Chat ended.")
         break
-
-    if not user_input:
-        continue
 
     # Append user message to history
     messages.append({"role": "user", "content": user_input})
 
-    # # Send complete conversation history to LLM
-    # response = client.chat.completions.create(
-    #     model=MODEL,
-    #     messages=messages
-    # )
+    response = client.responses.create( model=MODEL, input=messages)
+    assistant_message = response.output_text
 
-    response = client.responses.create( model=MODEL, 
-        input=messages, 
-        response_format="message", 
-        max_output_tokens=200
-    )
+    print(f"\nAssistant: {assistant_message}\n")
+    messages.append({"role": "assistant", "content": assistant_message})
 
-    # Extract assistant response
-    assistant_message = response.choices[0].message
+    usage = response.usage
 
-    print(f"\nAssistant: {assistant_message.content}\n")
+    # Core token counts
+    input_tokens = usage.input_tokens
+    output_tokens = usage.output_tokens
+    total_tokens = usage.total_tokens
 
-    # Append assistant response to history
-    messages.append({"role": "assistant", "content": assistant_message.content})
+    # Cached and cache-write tokens (nested under input_tokens_details)
+    cached_tokens = usage.input_tokens_details.cached_tokens if usage.input_tokens_details else 0
+    cache_write_tokens = getattr(usage.input_tokens_details, "cache_write_tokens", 0) or 0
 
-    # Inspect prompt caching
-    print("Total prompt tokens:", response.usage.prompt_tokens)
+    # Reasoning tokens (nested under output_tokens_details)
+    reasoning_tokens = usage.output_tokens_details.reasoning_tokens if usage.output_tokens_details else 0
 
-    print("Cached tokens:", response.usage.prompt_tokens_details.cached_tokens)
+    # Calculate uncached input tokens for billing
+    uncached_input_tokens = input_tokens - cached_tokens
 
-# while end
+    print(f"Total Tokens: {total_tokens}")
+    print(f"Input Tokens: {input_tokens} (Cached: {cached_tokens}, Uncached: {uncached_input_tokens})")
+    print(f"Output Tokens: {output_tokens} (Reasoning: {reasoning_tokens})")
+    # while end
