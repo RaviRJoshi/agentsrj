@@ -5,13 +5,11 @@
 
 
 import asyncio
-import json
 import logging
-import os
-import requests
+
+from agents import Agent, Runner, SQLiteSession, function_tool, trace
 from dotenv import load_dotenv
 from openai.types.responses import ResponseTextDeltaEvent
-from agents import Agent, Runner, trace, function_tool, SQLiteSession
 from pushover import pushover_push
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s | %(message)s", force=True)
