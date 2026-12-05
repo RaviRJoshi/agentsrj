@@ -42,7 +42,6 @@ def main():
     print("Starting main...")
 
     jokes_about = [
-        ("Donald Trump"),
         ("Python Developers"),
         ("Java Developers"),
         ("C Programmers"),
