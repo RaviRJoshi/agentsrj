@@ -20,7 +20,7 @@ deepseek_client = AsyncOpenAI(
 )
 
 # Disable OpenAI tracing (optional, but useful when using another provider)
-# set_tracing_disabled(disabled=True)
+set_tracing_disabled(disabled=True)
 
 # Configure model
 deepseek_model = OpenAIChatCompletionsModel(
