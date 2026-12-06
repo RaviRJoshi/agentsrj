@@ -35,8 +35,8 @@ agent = Agent(
 )
 
 instructions="You are a helpful assistant"
-MODEL = "deepseek-flash"
-agent2 = Agent ( name = "Second Agent",
+MODEL = "deepseek-v4-pro"
+deepseek_agent = Agent ( name = "Deepseek Agent",
                  instructions=instructions,
                  model = OpenAIChatCompletionsModel( model = MODEL,
                                                      openai_client=AsyncOpenAI (
@@ -46,7 +46,7 @@ agent2 = Agent ( name = "Second Agent",
 
 if __name__ == "__main__":
     result = Runner.run_sync(
-        agent2,
+        deepseek_agent,
         "Tell me a joke about Rust Programmers"
     )
     print(result.final_output)
