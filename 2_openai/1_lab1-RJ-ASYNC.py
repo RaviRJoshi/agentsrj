@@ -1,4 +1,4 @@
-
+# Runner runs 'run' inside an async function. This is async.
 import asyncio
 
 from agents import Agent, Runner, trace

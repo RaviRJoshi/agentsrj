@@ -5,14 +5,10 @@
 
 
 import asyncio
-import json
 import logging
-import os
-import requests
+
+from agents import Agent, Runner, SQLiteSession
 from dotenv import load_dotenv
-from openai.types.responses import ResponseTextDeltaEvent
-from agents import Agent, Runner, trace, function_tool, SQLiteSession
-from pushover import pushover_push
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s | %(message)s", force=True)
 log = logging.getLogger(__name__)
@@ -32,7 +28,6 @@ async def main():
 
     response = await Runner.run(agent, "What's my name?", session=sqlSession)
     print(response.final_output)
-
 
     sqlSession.close()
 

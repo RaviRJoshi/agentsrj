@@ -32,6 +32,7 @@ def run_joke(source: str = "C Programmers") -> str:
         agent = Agent(  name         = "Joke Agent",
                         instructions = SYSTEM_PROMPT, 
                         model        = deepseek_model)
+#   Note that Runner is running 'run_sync' here
     result = Runner.run_sync(agent, f"Tell a joke about {source}")
 
     return result
@@ -45,22 +46,6 @@ def main():
         ("Python Developers"),
         ("Java Developers"),
         ("C Programmers"),
-        ("JavaScript Developers"),
-        ("Ruby Developers"),
-        ("PHP Developers"),
-        ("Go Developers"),
-        ("Rust Developers"),
-        ("Swift Developers"),
-        ("Kotlin Developers"),
-        ("Perl Developers"),
-        ("Haskell Developers"),
-        ("Scala Developers"),
-        ("Clojure Developers"),
-        ("Elixir Developers"),
-        ("Erlang Developers"),
-        ("F# Developers"),
-        ("OCaml Developers"),
-        ("R Developers"),
     ]
 
     for joke in jokes_about:
