@@ -1,48 +1,40 @@
 import os
 
+from agents import Agent, Runner, function_tool
 from dotenv import load_dotenv
 from openai import OpenAI
 
+MODEL = "gpt-5.4-mini"
 load_dotenv(override=True)
 
-nemotron = OpenAI(
-  base_url="https://openrouter.ai/api/v1",
-  api_key= os.getenv("OPENAI_API_KEY")
-)
+@function_tool
+def Add(a: int, b: int) -> int:
+    print(f"\n[Add TOOL] Adding {a} and {b}")
+    return a + b
 
-# First API call with reasoning
-response = nemotron.chat.completions.create(
-  model="nvidia/nemotron-3-ultra-550b-a55b:free",
-  messages=[
-          {
-            "role": "user",
-            "content": "How many r's are in the word 'strawberry'?"
-          }
-        ],
-  extra_body={"reasoning": {"enabled": True}}
-)
+@function_tool
+def Multiply(a: int, b: int) -> int:
+    print(f"\n[Multiply TOOL] Multiplying {a} and {b}")
+    return a * b
 
-# Extract the assistant message with reasoning_details
-response = response.choices[0].message
-print(response.content)
+TOOLS = [Add, Multiply]
 
-# Preserve the assistant message with reasoning_details
-messages = [
-  {"role": "user", "content": "How many r's are in the word 'strawberry'?"},
-  {
-    "role": "assistant",
-    "content": response.content,
-    "reasoning_details": response.reasoning_details  # Pass back unmodified
-  },
-  {"role": "user", "content": "Are you sure? Think carefully."}
-]
+instructions =  "You are a mathematician. You can perform addition and multiplication using the provided tools." \
+                " Use you math ability to perform other calculations." \
+                "Finally explain how you arrived at the final answer. " \
+                "Use the tools to perform calculations."
+agent = Agent(name = "General Agent",
+              instructions = instructions,
+              model = MODEL,
+              tools = TOOLS)
 
-# Second API call - model continues reasoning from where it left off
-response2 = nemotron.chat.completions.create(
-  model="nvidia/nemotron-3-ultra-550b-a55b:free",
-  messages=messages,
-  extra_body={"reasoning": {"enabled": True}}
-)
 
-response2 = response2.choices[0].message
-print(response2.content)
+if __name__ == "__main__":
+    cases = [
+        "Add 3 to 5 and then multiply the result by 2. Finally divide the final result by 4.",
+    ]
+    for case in cases:
+        print(f"Case: {case}")
+        print("_______________________________")
+        result = Runner.run_sync(agent, case)
+        print(f"Result: {result.final_output}" )

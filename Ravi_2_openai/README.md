@@ -1,4 +1,4 @@
-###
+### AGENTS
 1. What exactly is an Agent?
 2. Understanding the important Agent attributes
     - 2.1 name
@@ -18,14 +18,11 @@
         - model_settings controls how that model is invoked. (temperature, top_p, tool_choice etc)
     - 2.6 output_type — an important feature provided by SDK.
         - This is particularly useful when building agents that interact with:
-            - Databases
-            - REST APIs
-            - Business applications
-            - Other Python functions
+            - Databases, REST APIs, Business applications, Other Python functions
 3. A few concepts beyond the basic attributes
-   * 3.1 Agent is reusable
-   * 3.2 Agent is not a conversation (does not maintain state between interactions)
-   * 3.3 Context: dependency injection
+   - 3.1 Agent is reusable
+   - 3.2 Agent is not a conversation (does not maintain state between interactions)
+   - 3.3 Context: dependency injection
         - The context is supplied during execution, not when creating the Agent
 
 
