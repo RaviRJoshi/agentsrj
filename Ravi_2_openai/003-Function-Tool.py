@@ -59,6 +59,7 @@ if __name__ == "__main__":
     customers = [john, mary]
 
     for customer in customers:
+        print("+++++++++++++++++++++++++++++++")
         print(f"\nCustomer: {customer.name}")
         result = Runner.run_sync(
             agent,
