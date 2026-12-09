@@ -1,6 +1,4 @@
 
-import asyncio
-
 from agents import Agent, Runner
 
 # 1. Specialist agent: Billing
@@ -47,11 +45,6 @@ triage_agent = Agent(
 
 # 4. Run
 def main():
-    cases2 = [
-        "I was charged twice for my subscription. Can you help?",
-        "My application crashes whenever I open the dashboard.",
-        "I need a refund for my last payment."
-    ]
     cases = [
         "I was charged twice for my subscription. Can you help?",
         "My app keeps crashing when I try to open it.",
@@ -60,12 +53,12 @@ def main():
         "I use Windows which keeps crashing. Should I switch to Linux?"
     ]
 
-    for case in cases2:
+    for case in cases:
         print("\n---")
         print(f"User: {case}")
         result = Runner.run_sync(triage_agent, case)
         print("Handled by:", result.last_agent.name)
-#        print("Response:", result.final_output)
+        print("Response:", result.final_output)
 
 
 if __name__ == "__main__":
