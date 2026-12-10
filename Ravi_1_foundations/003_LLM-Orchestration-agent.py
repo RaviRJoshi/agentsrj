@@ -1,9 +1,10 @@
 # %%
-from openai import OpenAI
-from dotenv import load_dotenv
 import json
 
-MODEL="gpt-5.5"
+from dotenv import load_dotenv
+from openai import OpenAI
+
+MODEL="gpt-5.6-luna"
 
 system_prompt = """
 You are an order processing assistant.
