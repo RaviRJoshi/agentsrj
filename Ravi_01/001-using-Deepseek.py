@@ -1,4 +1,5 @@
 # Using DeepSeek an an alternate to OpenAI Models
+# Examples include using the Responses API, Chat Completions API, and the Agent API.
 
 import os
 
@@ -6,6 +7,7 @@ from agents import (
     Agent,
     AsyncOpenAI,
     OpenAIChatCompletionsModel,
+    OpenAIResponsesModel,
     Runner,
     set_tracing_disabled,
 )
@@ -33,7 +35,6 @@ agent = Agent(
     name="Haiku Agent",
     instructions=instructions,
     model=deepseek_model,
-    tools=TOOLS
 )
 
 if __name__ == "__main__":
@@ -43,8 +44,28 @@ if __name__ == "__main__":
     )
     print(result.final_output)
 
+# -------  Use Response API
 
+# from agents import OpenAIResponsesModel
+# client = AsyncOpenAI(
+#     api_key="YOUR_API_KEY"
+# )
 
+# model = OpenAIResponsesModel(
+#     model="gpt-5.4",
+#     openai_client=client
+# )
+
+# agent = Agent(
+#     name="Assistant",
+#     instructions="You are a helpful assistant.",
+#     model=model
+# )
+
+# result = Runner.run_sync(agent, "Hello!")
+# print(result.final_output)
+
+# -------------- Chat Completions API
 # import os
 # from openai import OpenAI
 
