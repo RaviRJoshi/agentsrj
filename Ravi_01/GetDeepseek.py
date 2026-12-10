@@ -1,21 +1,28 @@
 import os
 
 from agents import (
-    Agent,
     AsyncOpenAI,
     OpenAIChatCompletionsModel,
 )
 
+DEEPSEEK_MODEL = "deepseek-flash"
 
-def GetDeepseek():
-    instructions="You are a helpful assistant"
-    MODEL = "deepseek-flash"
-    deepseek_agent = Agent ( 
-        name = "Deepseek Agent",
-        instructions=instructions,
-        model = OpenAIChatCompletionsModel( model = MODEL,
-                                            openai_client=AsyncOpenAI (
-                                            api_key=os.environ["DEEPSEEK_API_KEY"],
-                                            base_url = "https://api.deepseek.com" )))
-    return deepseek_agent
+
+def GetDeepseek(model=DEEPSEEK_MODEL):
+    # Create DeepSeek client
+    deepseek_client = AsyncOpenAI(
+        api_key=os.environ["DEEPSEEK_API_KEY"],
+        base_url="https://api.deepseek.com"
+    )
+    # Configure model
+    deepseek_model = OpenAIChatCompletionsModel(
+        model=model,
+        openai_client=deepseek_client
+    )
+
+    return deepseek_model
+
+
+if __name__ == "__main__":
+    deepseek_model = GetDeepseek()
 

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from agents import Agent, Runner
 from pydantic import BaseModel
 
-MODEL="gpt-5.4-mini"
+MODEL="gpt-5.6-luna"
 
 @dataclass
 class Student:
@@ -20,17 +20,17 @@ class Person(BaseModel):
     occupation: str
 
 person_extractor_agent = Agent (
-                                name="Person Extractor",
-                                instructions="Extract the person's information.",
-                                model=MODEL,
-                                output_type=Person
+    name="Person Extractor",
+    instructions="Extract the person's information.",
+    model=MODEL,
+    output_type=Person
 )
 
 student_extractor_agent = Agent (
-                                name="Student Extractor",
-                                instructions="Extract the student's information.",
-                                model=MODEL,
-                                output_type=Student
+    name="Student Extractor",
+    instructions="Extract the student's information.",
+    model=MODEL,
+    output_type=Student
 )
 
 result = Runner.run_sync(person_extractor_agent, "John Smith is 35 years old and works as a software engineer.")
