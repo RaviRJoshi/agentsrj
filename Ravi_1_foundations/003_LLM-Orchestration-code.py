@@ -267,12 +267,12 @@ if __name__ == "__main__":
   # print("-----------------------")
   history = []
   cases = [
-      #"Process Order ORD101",
-      # "Process Order ORD102",
-      # "Process Order ORD103",
-      # "Process Order ORD999"  # Non-existent order,
-      #"Record my email as john.doe@example.com"
-      "Add 5 and 10, also Record my email as john.doe@example.com, and process order ORD101"
+      "Process Order ORD101",
+      "Process Order ORD102",
+      "Process Order ORD103",
+      "Process Order ORD999",  # Non-existent order,
+      "Record my email as john.doe@example.com",
+      "Add 5 and 10, also Record my email as john.doe@example.com, and process order ORD101",
   ]
 
   for case in cases:
