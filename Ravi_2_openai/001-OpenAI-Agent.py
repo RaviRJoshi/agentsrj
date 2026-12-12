@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from agents import Agent, ModelSettings, Runner
 
-MODEL = "gpt-5.4"
+MODEL = "gpt-5.6-luna"
 
 def get_instructions(context, agent):
     instructions = """
