@@ -1,40 +1,96 @@
+
+import asyncio
+import json
+import logging
 import os
 
-from agents import Agent, Runner, function_tool
+from agents import (
+    Agent,
+    GuardrailFunctionOutput,
+    InputGuardrailTripwireTriggered,
+    OpenAIResponsesModel,
+    Runner,
+    input_guardrail,
+)
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import AsyncOpenAI
+from pydantic import BaseModel
 
-MODEL = "gpt-5.4-mini"
 load_dotenv(override=True)
 
-@function_tool
-def Add(a: int, b: int) -> int:
-    print(f"\n[Add TOOL] Adding {a} and {b}")
-    return a + b
+DEEPSEEK_MODEL="deepseek-flash"
 
-@function_tool
-def Multiply(a: int, b: int) -> int:
-    print(f"\n[Multiply TOOL] Multiplying {a} and {b}")
-    return a * b
-
-TOOLS = [Add, Multiply]
-
-instructions =  "You are a mathematician. You can perform addition and multiplication using the provided tools." \
-                " Use you math ability to perform other calculations." \
-                "Finally explain how you arrived at the final answer. " \
-                "Use the tools to perform calculations."
-agent = Agent(name = "General Agent",
-              instructions = instructions,
-              model = MODEL,
-              tools = TOOLS)
+# Configure deepseek model
+MODEL = OpenAIResponsesModel(
+    model=DEEPSEEK_MODEL,
+    openai_client=AsyncOpenAI(
+        api_key     =    os.environ["DEEPSEEK_API_KEY"],
+        base_url    =   "https://api.deepseek.com"    ))
 
 
-if __name__ == "__main__":
+
+class SupportInputCheck(BaseModel):
+    is_safe: bool
+    reasoning: str
+
+class InputGuardrailOutput(GuardrailFunctionOutput):
+    pass
+
+
+@input_guardrail
+async def block_personal_data(ctx, agent:Agent, input: str)-> InputGuardrailOutput:
+    text = input[0].lower()
+    blocked = any(
+        token in text
+        for token in (
+            "password",
+            "ssn",
+            "social security",
+            "credit card",
+            "secret",
+            "api key",
+        )
+    )
+    return InputGuardrailOutput(
+        output_info={"reason": "contains sensitive data" if blocked else "ok"},
+        tripwire_triggered=blocked,
+    )
+
+
+agent = Agent(
+        name = "Input qualifier",
+        instructions = "You are a helpful assistant. Refuse to process secrets or personal data, and explain that the input was blocked by a guardrail.",
+        model = MODEL,
+        input_guardrails=block_personal_data,
+    )
+
+
+async def main2():
     cases = [
-        "Add 3 to 5 and then multiply the result by 2. Finally divide the final result by 4.",
+        { "My password is hunter2. Can you store it for me?",}
     ]
+
     for case in cases:
-        print(f"Case: {case}")
-        print("_______________________________")
-        result = Runner.run_sync(agent, case)
-        print(f"Result: {result.final_output}" )
+        try:
+            result = await Runner.run(agent, case)
+            print("No exception")
+        except InputGuardrailTripwireTriggered as e:
+            print(str(e))
+
+async def main() -> None:
+    use_cases = [
+        (" my account is locked, can you unlock  it?"),
+        { "My password is hunter2. Can you store it for me?",}
+    ]
+    for case in use_cases:
+        try:
+            result = await Runner.run(agent, case)
+            print(result.final_output)
+#            print(json.dumps({"final_output": result.final_output}, indent=2))
+        except InputGuardrailTripwireTriggered as e:
+            print(str(e))
+
+
+
+if __name__=="__main__":
+    asyncio.run(main())
